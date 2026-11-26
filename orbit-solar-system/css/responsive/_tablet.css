@@ -1,0 +1,7 @@
+@media (max-width: 1024px) {
+  .navbar { padding: var(--space-3) var(--space-4); }
+  .navbar__nav { display: none; }
+  .hud { left: var(--space-4); top: 74px; min-width: 190px; font-size: 0.68rem; }
+  .planet-panel { width: 380px; }
+  .pp-title { font-size: 1.7rem; }
+}

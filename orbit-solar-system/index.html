@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="ORBIT — Interaktiv 3D Quyosh tizimi tadqiqotchisi" />
+  <title>ORBIT — Solar System Explorer</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Three.js import map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ==================== LOADING SCREEN ==================== -->
+  <div id="loader" class="loader">
+    <div class="loader__stars"></div>
+    <div class="loader__content">
+      <div class="loader__logo">
+        <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+          <circle cx="32" cy="32" r="10" fill="#00e5ff"/>
+          <ellipse cx="32" cy="32" rx="26" ry="9" stroke="#00e5ff" stroke-width="2" transform="rotate(-25 32 32)"/>
+          <circle cx="52" cy="22" r="3" fill="#7cc7ff"/>
+        </svg>
+      </div>
+      <h1 class="loader__title">ORBIT</h1>
+      <p class="loader__subtitle">SOLAR SYSTEM EXPLORER</p>
+      <div class="loader__bar"><div id="loaderProgress" class="loader__bar-fill"></div></div>
+      <p class="loader__text">Kosmos yuklanmoqda<span class="dots">...</span></p>
+      <p class="loader__percent"><span id="loaderPercent">0</span>%</p>
+    </div>
+  </div>
+
+  <!-- ==================== 3D CANVAS ==================== -->
+  <div id="canvasContainer" class="canvas-container"></div>
+
+  <!-- ==================== TOP NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="navbar__brand">
+      <svg viewBox="0 0 64 64" width="34" height="34" fill="none" class="navbar__logo">
+        <circle cx="32" cy="32" r="10" fill="#00e5ff"/>
+        <ellipse cx="32" cy="32" rx="26" ry="9" stroke="#00e5ff" stroke-width="2" transform="rotate(-25 32 32)"/>
+        <circle cx="52" cy="22" r="3" fill="#7cc7ff"/>
+      </svg>
+      <div class="navbar__brand-text">
+        <span class="navbar__title">ORBIT</span>
+        <span class="navbar__subtitle">SOLAR SYSTEM EXPLORER</span>
+      </div>
+    </div>
+    <nav class="navbar__nav">
+      <button class="navbar__link" data-nav="solar">Solar System</button>
+      <button class="navbar__link" data-nav="explore">Explore</button>
+      <button class="navbar__link" data-nav="facts">Faktlar</button>
+      <button class="navbar__link" data-nav="about">Haqida</button>
+    </nav>
+    <div class="navbar__actions">
+      <button id="searchBtn" class="icon-btn" aria-label="Qidiruv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </svg>
+      </button>
+      <button id="settingsBtn" class="icon-btn" aria-label="Sozlamalar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.36.15.68.39.91.7"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== HUD (Space Interface) ==================== -->
+  <div class="hud" id="hud">
+    <div class="hud__row">
+      <span class="hud__dot"></span>
+      <span class="hud__label">SOLAR SYSTEM</span>
+      <span class="hud__badge">LIVE</span>
+    </div>
+    <div class="hud__row">
+      <span class="hud__key">Tanlangan:</span>
+      <span class="hud__value" id="hudSelected">—</span>
+    </div>
+    <div class="hud__row">
+      <span class="hud__key">Kamera:</span>
+      <span class="hud__value" id="hudCamera">X 0 · Y 0 · Z 0</span>
+    </div>
+    <div class="hud__row">
+      <span class="hud__key">Zoom:</span>
+      <span class="hud__value" id="hudZoom">100%</span>
+    </div>
+    <div class="hud__row">
+      <span class="hud__key">Planetalar:</span>
+      <span class="hud__value" id="hudPlanets">9</span>
+    </div>
+    <div class="hud__row">
+      <span class="hud__key">Animatsiya:</span>
+      <span class="hud__value" id="hudAnim">PLAY</span>
+    </div>
+    <div class="hud__row">
+      <span class="hud__key">FPS:</span>
+      <span class="hud__value" id="hudFps">60</span>
+    </div>
+  </div>
+
+  <!-- ==================== TRAVEL MODE HINT ==================== -->
+  <div id="travelBanner" class="travel-banner">
+    <span class="travel-banner__pulse"></span>
+    <span>Kosmik sayohat rejimi — planetani tanlang</span>
+    <button id="travelExit" class="travel-banner__exit">Chiqish</button>
+  </div>
+
+  <!-- ==================== BOTTOM CONTROLS ==================== -->
+  <div class="controls" id="controls">
+    <button id="playPauseBtn" class="ctrl-btn" aria-label="Play/Pause">
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+    </button>
+    <div class="speed-group" id="speedGroup">
+      <button class="speed-btn" data-speed="1">1x</button>
+      <button class="speed-btn" data-speed="2">2x</button>
+      <button class="speed-btn" data-speed="5">5x</button>
+      <button class="speed-btn" data-speed="10">10x</button>
+    </div>
+    <div class="controls__divider"></div>
+    <button id="zoomInBtn" class="ctrl-btn" aria-label="Zoom in">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button id="zoomOutBtn" class="ctrl-btn" aria-label="Zoom out">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+    </button>
+    <button id="resetBtn" class="ctrl-btn" aria-label="Reset">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+    <div class="controls__divider"></div>
+    <button id="travelBtn" class="ctrl-btn ctrl-btn--accent" aria-label="Kosmik sayohat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+    </button>
+    <button id="orbitToggleBtn" class="ctrl-btn ctrl-btn--active" aria-label="Orbitlar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+    </button>
+  </div>
+
+  <!-- ==================== PLANET NAVIGATION (bottom) ==================== -->
+  <div class="planet-nav" id="planetNav">
+    <!-- JS orqali to'ldiriladi -->
+  </div>
+
+  <!-- ==================== PLANET INFO PANEL ==================== -->
+  <aside class="planet-panel" id="planetPanel">
+    <button class="planet-panel__close" id="panelClose" aria-label="Yopish">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="planet-panel__body" id="panelBody">
+      <!-- JS orqali to'ldiriladi -->
+    </div>
+  </aside>
+
+  <!-- ==================== SEARCH MODAL ==================== -->
+  <div class="modal" id="searchModal">
+    <div class="modal__backdrop" data-close="search"></div>
+    <div class="modal__dialog modal__dialog--search">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="search-box__icon"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="text" placeholder="Planeta qidirish..." autocomplete="off" />
+        <button class="modal__close" data-close="search" aria-label="Yopish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div class="modal" id="settingsModal">
+    <div class="modal__backdrop" data-close="settings"></div>
+    <div class="modal__dialog modal__dialog--settings">
+      <div class="modal__header">
+        <h2>Sozlamalar</h2>
+        <button class="modal__close" data-close="settings" aria-label="Yopish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal__content">
+        <div class="setting-row">
+          <label>Orbitlarni ko'rsatish</label>
+          <label class="switch"><input type="checkbox" id="setOrbits" checked /><span></span></label>
+        </div>
+        <div class="setting-row">
+          <label>Glow effektlar</label>
+          <label class="switch"><input type="checkbox" id="setGlow" checked /><span></span></label>
+        </div>
+        <div class="setting-row">
+          <label>Yulduzlar soni</label>
+          <input type="range" id="setStars" min="1000" max="8000" value="4000" step="500" />
+        </div>
+        <div class="setting-row">
+          <label>Animatsiya tezligi</label>
+          <input type="range" id="setSpeed" min="0" max="10" value="1" step="0.5" />
+        </div>
+        <div class="setting-row">
+          <label>UI ovozlar</label>
+          <label class="switch"><input type="checkbox" id="setSound" /><span></span></label>
+        </div>
+        <div class="setting-row setting-row--actions">
+          <button id="setFullscreen" class="btn btn--ghost">Fullscreen</button>
+          <button id="setResetCamera" class="btn btn--ghost">Kamera reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FACTS MODAL ==================== -->
+  <div class="modal" id="factsModal">
+    <div class="modal__backdrop" data-close="facts"></div>
+    <div class="modal__dialog modal__dialog--facts">
+      <div class="modal__header">
+        <h2>Kosmik faktlar</h2>
+        <button class="modal__close" data-close="facts" aria-label="Yopish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="facts-card" id="factsCard">
+        <div class="facts-card__icon">✦</div>
+        <p class="facts-card__text" id="factsText">Fakt yuklanmoqda...</p>
+      </div>
+      <button class="btn btn--primary" id="newFactBtn">Yangi fakt</button>
+    </div>
+  </div>
+
+  <!-- ==================== ABOUT MODAL ==================== -->
+  <div class="modal" id="aboutModal">
+    <div class="modal__backdrop" data-close="about"></div>
+    <div class="modal__dialog modal__dialog--about">
+      <div class="modal__header">
+        <h2>ORBIT haqida</h2>
+        <button class="modal__close" data-close="about" aria-label="Yopish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal__content">
+        <p><strong>ORBIT</strong> — interaktiv 3D Quyosh tizimi tadqiqotchisi. Three.js texnologiyasi asosida yaratilgan bo'lib, sizga Quyosh tizimini real vaqtda o'rganish imkonini beradi.</p>
+        <p>Planetalarni tanlang, kamera bilan harakatlaning, kosmik sayohatga chiqing va qiziqarli faktlarni o'qing.</p>
+        <p style="opacity:.6;font-size:.8rem;margin-top:1rem">© 2024 ORBIT · Built with Three.js</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN SCRIPT ==================== -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

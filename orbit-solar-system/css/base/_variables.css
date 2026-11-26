@@ -1,0 +1,62 @@
+:root {
+  /* Colors */
+  --bg-0: #02030a;
+  --bg-1: #050a18;
+  --bg-2: #0a1224;
+  --panel-bg: rgba(10, 18, 36, 0.72);
+  --panel-border: rgba(0, 229, 255, 0.18);
+
+  --accent: #00e5ff;
+  --accent-2: #7cc7ff;
+  --accent-soft: rgba(0, 229, 255, 0.12);
+  --accent-glow: rgba(0, 229, 255, 0.45);
+
+  --text-0: #ffffff;
+  --text-1: #cfd8e3;
+  --text-2: #8b96a8;
+  --text-muted: #5a6577;
+
+  --success: #22e6a5;
+  --danger: #ff5e7a;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Radius */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-full: 999px;
+
+  /* Shadows */
+  --shadow-panel: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0,229,255,0.06) inset;
+  --shadow-glow: 0 0 24px var(--accent-glow);
+
+  /* Typography */
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.18s;
+  --dur-med: 0.32s;
+  --dur-slow: 0.6s;
+
+  /* Z-index */
+  --z-canvas: 1;
+  --z-hud: 10;
+  --z-nav: 20;
+  --z-controls: 25;
+  --z-panel: 40;
+  --z-navbar: 50;
+  --z-banner: 55;
+  --z-modal: 100;
+  --z-loader: 200;
+}

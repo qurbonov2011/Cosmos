@@ -1,0 +1,36 @@
+.travel-banner {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-120%);
+  z-index: var(--z-banner);
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: 10px 16px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--r-full);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-panel);
+  font-size: 0.78rem;
+  color: var(--text-1);
+  transition: transform var(--dur-med) var(--ease-out);
+  white-space: nowrap;
+}
+.travel-banner.is-active { transform: translateX(-50%) translateY(0); }
+.travel-banner__pulse {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: pulse 1.4s infinite;
+}
+.travel-banner__exit {
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  color: var(--accent);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--r-full);
+  transition: all var(--dur-fast);
+}
+.travel-banner__exit:hover { background: var(--accent-soft); }

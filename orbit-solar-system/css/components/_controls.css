@@ -1,0 +1,50 @@
+.controls {
+  position: fixed;
+  bottom: var(--space-6);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-controls);
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-2);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--r-full);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-panel);
+  margin-bottom: 88px;
+}
+.ctrl-btn {
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--r-full);
+  color: var(--text-1);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.ctrl-btn svg { width: 17px; height: 17px; }
+.ctrl-btn:hover { color: var(--accent); background: var(--accent-soft); }
+.ctrl-btn--active { color: var(--accent); background: var(--accent-soft); }
+.ctrl-btn--accent {
+  background: linear-gradient(135deg, var(--accent), #0088aa);
+  color: #001a22;
+  box-shadow: 0 0 16px var(--accent-glow);
+}
+.ctrl-btn--accent:hover { color: #001a22; box-shadow: 0 0 24px var(--accent-glow); transform: scale(1.05); }
+
+.controls__divider { width: 1px; height: 22px; background: rgba(255,255,255,0.08); }
+
+.speed-group { display: flex; gap: 2px; padding: 2px; background: rgba(255,255,255,0.03); border-radius: var(--r-full); }
+.speed-btn {
+  padding: 6px 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-2);
+  border-radius: var(--r-full);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.speed-btn:hover { color: var(--text-0); }
+.speed-btn.active {
+  color: var(--bg-0);
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}

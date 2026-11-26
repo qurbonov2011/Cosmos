@@ -1,0 +1,77 @@
+.loader {
+  position: fixed; inset: 0;
+  z-index: var(--z-loader);
+  background: radial-gradient(ellipse at center, #0a1224 0%, #02030a 80%);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.8s var(--ease-out), visibility 0.8s;
+}
+.loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.loader__stars {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 60% 70%, #9fd8ff, transparent),
+    radial-gradient(2px 2px at 80% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 40% 80%, #fff, transparent),
+    radial-gradient(1px 1px at 90% 60%, #b1e8ff, transparent),
+    radial-gradient(2px 2px at 15% 85%, #fff, transparent);
+  background-size: 100% 100%;
+  animation: twinkle 4s infinite alternate;
+  opacity: 0.6;
+}
+@keyframes twinkle { from { opacity: 0.35; } to { opacity: 0.85; } }
+
+.loader__content {
+  position: relative;
+  text-align: center;
+  padding: var(--space-6);
+  max-width: 420px;
+  width: 100%;
+}
+.loader__logo svg { margin: 0 auto; filter: drop-shadow(0 0 20px var(--accent-glow)); animation: spin 8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loader__title {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  letter-spacing: 0.35em;
+  margin-top: var(--space-4);
+  color: var(--text-0);
+  text-shadow: 0 0 20px var(--accent-glow);
+}
+.loader__subtitle {
+  font-size: 0.72rem;
+  letter-spacing: 0.35em;
+  color: var(--text-2);
+  margin-top: 6px;
+  margin-bottom: var(--space-6);
+}
+.loader__bar {
+  height: 2px;
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: var(--space-3);
+}
+.loader__bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 12px var(--accent-glow);
+  transition: width 0.3s var(--ease-out);
+}
+.loader__text {
+  font-size: 0.78rem;
+  color: var(--text-2);
+  letter-spacing: 0.1em;
+}
+.loader__percent {
+  font-size: 0.72rem;
+  color: var(--accent);
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.dots { animation: blink 1.4s infinite; }
+@keyframes blink { 0%,100%{opacity:.3} 50%{opacity:1} }

@@ -1,0 +1,53 @@
+@media (max-width: 640px) {
+  .navbar { padding: var(--space-3); }
+  .navbar__title { font-size: 1rem; letter-spacing: 0.25em; }
+  .navbar__subtitle { font-size: 0.5rem; }
+  .navbar__logo { width: 28px; height: 28px; }
+
+  .hud {
+    display: none;
+  }
+
+  .controls {
+    bottom: auto;
+    top: auto;
+    margin-bottom: 76px;
+    padding: 6px;
+    gap: 4px;
+  }
+  .speed-group { display: none; }
+  .controls__divider { display: none; }
+  .ctrl-btn { width: 34px; height: 34px; }
+
+  .planet-nav {
+    bottom: 0; left: 0; right: 0;
+    transform: none;
+    border-radius: 0;
+    max-width: 100%;
+    padding: 6px var(--space-3);
+    justify-content: flex-start;
+  }
+  .planet-nav__item { min-width: 58px; padding: 6px 8px; }
+  .planet-nav__name { font-size: 0.55rem; }
+  .planet-nav__dot { width: 18px; height: 18px; }
+
+  .planet-panel {
+    top: auto;
+    bottom: 0;
+    right: 0; left: 0;
+    width: 100%;
+    height: 72vh;
+    border-left: none;
+    border-top: 1px solid var(--panel-border);
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    transform: translateY(105%);
+  }
+  .planet-panel.is-open { transform: translateY(0); }
+  .planet-panel__body { padding: var(--space-5); padding-top: var(--space-6); }
+  .pp-title { font-size: 1.5rem; }
+  .pp-stats { grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+
+  .modal { padding-top: 6vh; }
+  .modal__dialog { margin: var(--space-2); }
+  .travel-banner { font-size: 0.72rem; padding: 8px 12px; top: 72px; }
+}

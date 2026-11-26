@@ -1,0 +1,9 @@
+.canvas-container {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-canvas);
+  background: radial-gradient(ellipse at center, #0a1224 0%, #02030a 70%);
+  cursor: grab;
+}
+.canvas-container:active { cursor: grabbing; }
+.canvas-container canvas { display: block; width: 100% !important; height: 100% !important; }
